@@ -5034,12 +5034,6 @@ Style/OneLineConditional:
   VersionAdded: '0.9'
   VersionChanged: '0.90'
 
-# Updated Enabled to true
-Style/OneModulePerFile:
-  Description: 'Enforces that each source file contains only one module.'
-  Enabled: true
-  VersionAdded: '1.69'
-
 Style/OpenStructUse:
   Description: >-
                  Avoid using OpenStruct. As of Ruby 3.0, use is officially discouraged due to performance,
