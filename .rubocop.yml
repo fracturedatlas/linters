@@ -3146,27 +3146,20 @@ Naming/VariableNumber:
   CheckMethodNames: true
   CheckSymbols: true
   AllowedIdentifiers:
-    # OpenSSL::SSL::TLS1_1_VERSION
+    # Identifiers from external code, gem APIs, or schema column names whose
+    # numbering is part of the name, not a style choice.
     - TLS1_1
-    # OpenSSL::SSL::TLS1_2_VERSION
     - TLS1_2
-    # External column name
     - address2
-    # External column name
     - address3
-    # Open3.capture3
+    - donor_address2
+    - donor_address3
     - capture3
-    # Time#iso8601
     - iso8601
-    # CGI.rfc1123_date
     - rfc1123_date
-    # Time#rfc822
     - rfc822
-    # Time#rfc2822
     - rfc2822
-    # DateTime.rfc3339
     - rfc3339
-    # Allowed by default as an underscore separated CPU architecture name
     - x86_64
   AllowedPatterns:
     - '501c3'
@@ -5022,6 +5015,15 @@ Style/ObjectThen:
     - then
     - yield_self
 
+# Updated Enabled to true
+Style/OneClassPerFile:
+  Description: 'Checks that each source file defines at most one top-level class or module.'
+  StyleGuide: '#one-class-per-file'
+  Enabled: true
+  VersionAdded: '1.85'
+  VersionChanged: '1.86'
+  AllowedClasses: []
+
 Style/OneLineConditional:
   Description: >-
                  Favor the ternary operator (?:) or multi-line constructs over
@@ -5031,6 +5033,12 @@ Style/OneLineConditional:
   AlwaysCorrectToMultiline: false
   VersionAdded: '0.9'
   VersionChanged: '0.90'
+
+# Updated Enabled to true
+Style/OneModulePerFile:
+  Description: 'Enforces that each source file contains only one module.'
+  Enabled: true
+  VersionAdded: '1.69'
 
 Style/OpenStructUse:
   Description: >-
