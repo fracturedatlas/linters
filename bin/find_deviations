@@ -5,13 +5,20 @@
 # deviation whose cop lacks an "# Updated ..." marker comment. Exits 1 when
 # unmarked deviations exist, so lefthook can gate commits on it.
 #
+# Also verifies every fully-qualified RuboCop cop name in .rubocop.yml exists
+# in the resolved registry (core + plugins + unifractured custom cops), so a
+# hallucinated or removed cop fails the commit instead of passing silently.
+#
 # Herb defaults come from bin/herb-defaults.json, a snapshot of the
 # @herb-tools/linter rule defaults matching the version pinned in .herb.yml.
 # Regenerate it whenever the pin is bumped (see the JSON's "regenerate" key).
 #
 # Usage: bin/find_deviations
 
+require 'bundler/setup'
 require 'rubocop'
+require 'rubocop-rails'
+require 'unifractured/rubocop'
 require 'reek'
 require 'yaml'
 require 'json'
@@ -132,7 +139,15 @@ rubocop_config = YAML.safe_load(File.read(File.join(ROOT, '.rubocop.yml')), perm
 rubocop_defaults = RuboCop::ConfigLoader.default_configuration
 rubocop_marks = marked_cops(File.join(ROOT, '.rubocop.yml'))
 puts '=== RuboCop deviations (.rubocop.yml) ==='
-unmarked = report(rubocop_config, rubocop_defaults, rubocop_marks, '(rubocop)')
+known_cops = RuboCop::Cop::Registry.global.cops.map { |cop| cop.cop_name }.freeze
+unmarked = 0
+rubocop_config.each_key do |cop|
+  next unless cop.include?('/')
+  next if known_cops.include?(cop)
+  puts "(rubocop) #{cop}: (no such cop in the resolved registry — hallucinated or removed upstream?)"
+  unmarked += 1
+end
+unmarked += report(rubocop_config, rubocop_defaults, rubocop_marks, '(rubocop)')
 
 reek_config = YAML.safe_load(File.read(File.join(ROOT, '.reek.yml')))
 reek_marks = marked_cops(File.join(ROOT, '.reek.yml'))
