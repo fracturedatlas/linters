@@ -1,6 +1,6 @@
 # Plan: linters repo tooling backlog
 
-Status as of 2026-09-21. Deviation checker (`bin/find_deviations.rb`) is built and running: it compares `.rubocop.yml` / `.reek.yml` against the installed gems' defaults, normalizes representation noise (regex strings vs Regexp objects, `(?-mix:)` wrappers, `=>`-hash strings, absolute-path Include/Exclude defaults), and exits 1 when a deviation lacks an `# Updated ...` marker comment.
+Status as of 2026-09-21. Deviation checker (`bin/find_deviations`) is built and running: it compares `.rubocop.yml` / `.reek.yml` against the installed gems' defaults, normalizes representation noise (regex strings vs Regexp objects, `(?-mix:)` wrappers, `=>`-hash strings, absolute-path Include/Exclude defaults), and exits 1 when a deviation lacks an `# Updated ...` marker comment.
 
 ## Done
 
@@ -19,6 +19,12 @@ Reviewed and deliberately left unmarked; the checker skips them. Revisit when th
 
 ## Remaining work
 
-1. **Wire the lefthook pre-commit hook** — run `bundle exec ruby bin/find_deviations.rb`, fail the commit on unmarked deviations. Now safe: only punted items remain, and they're allowlisted.
+1. **Wire the lefthook pre-commit hook** — run `bundle exec ruby bin/find_deviations`, fail the commit on unmarked deviations. Now safe: only punted items remain, and they're allowlisted.
 2. **Version-drift policy** — the config header says "Taken from rubocop 1.75.7" but apps resolve newer rubocop (fs: 1.91.0). Decide whether to regenerate the config from current defaults periodically; on regeneration, clear the PUNTED list and re-triage.
-3. **Commit all of this** — Gemfile, lockfile, .ruby-version, bin/find_deviations.rb, marker backfills, lefthook.yml, AGENTS.md is already pushed.
+3. **Commit all of this** — Gemfile, lockfile, .ruby-version, bin/find_deviations, marker backfills, lefthook.yml, AGENTS.md is already pushed.
+4. **`spec/**/*` in the AllCops Exclude (example_rubocop.yml)** — specs are
+   never style-checked in any app consuming this config; discovered via the
+   unifractured quality-run candidate/inspected count mismatch (2026-11-09).
+   Removing the exclude makes specs linted everywhere, but only incrementally
+   (quality runs on changed files). Decide deliberately: drop the exclude, or
+   keep it and document it as intentional.
