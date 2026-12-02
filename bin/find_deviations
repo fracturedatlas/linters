@@ -1,3 +1,4 @@
+#!/usr/bin/env ruby
 # frozen_string_literal: true
 
 # Reports config values that deviate from the gem defaults, flagging any
@@ -8,7 +9,7 @@
 # @herb-tools/linter rule defaults matching the version pinned in .herb.yml.
 # Regenerate it whenever the pin is bumped (see the JSON's "regenerate" key).
 #
-# Usage: bundle exec ruby bin/find_deviations.rb
+# Usage: bin/find_deviations
 
 require 'rubocop'
 require 'reek'
