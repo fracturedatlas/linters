@@ -1,6 +1,6 @@
 {
   "source": "Extracted from @herb-tools/linter rule defaultConfig getters",
-  "regenerate": "npm install @herb-tools/linter@<version> in a scratch dir, then re-extract; see bin/find_deviations.rb header",
+  "regenerate": "npm install @herb-tools/linter@<version> in a scratch dir, then re-extract; see bin/find_deviations header",
   "version": "0.11.0",
   "top_level": {
     "framework": "ruby",
